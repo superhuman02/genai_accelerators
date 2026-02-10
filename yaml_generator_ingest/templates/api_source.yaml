@@ -1,0 +1,17 @@
+# Boilerplate for an API-based Framework
+source_system_type: REST_API
+connection_config:
+  base_url: {{ base_url }}
+  auth_method: OAUTH2
+  retry_policy: { limit: 3, backoff: exponential }
+
+api_endpoints:
+{% for item in items %}
+  - name: {{ item.name }}
+    method: {{ item.method | default('GET') }}
+    target_table: bronze_{{ item.name | lower }}
+    columns:
+    {% for col in item.columns %}
+      - {name: {{ col.name }}, type: {{ col.type }}}
+    {% endfor %}
+{% endfor %}
