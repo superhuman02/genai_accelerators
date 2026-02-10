@@ -1,0 +1,17 @@
+# Boilerplate for an S3-based Framework
+source_system_type: CLOUD_STORAGE
+storage_details:
+  bucket: {{ bucket_name }}
+  region: {{ aws_region }}
+
+ingestion_tasks:
+{% for item in items %}
+  - file_pattern: {{ item.name }}
+    format: {{ item.format }}
+    target_table: bronze_{{ item.name.split('.')[0] }}
+    schema:
+    {% for col in item.columns %}
+      - column_name: {{ col.name }}
+        data_type: {{ col.type }}
+    {% endfor %}
+{% endfor %}
